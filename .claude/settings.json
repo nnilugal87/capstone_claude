@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.mjs\"",
             "timeout": 10
           }
         ]
@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre_tool_policy.py\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre_tool_policy.mjs\"",
             "timeout": 10
           }
         ]
@@ -41,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/post_tool_evidence.py\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/post_tool_evidence.mjs\"",
             "timeout": 10
           }
         ]

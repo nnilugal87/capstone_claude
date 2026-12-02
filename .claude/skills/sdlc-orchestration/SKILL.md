@@ -20,10 +20,10 @@ Establish: Application, Application Root, Run Mode (`START` | `RESUME`), Source 
 
 When `Story Session` is given, run only the helper:
 
-- `START`: `python .claude/scripts/story_sessions.py start --application-root <root> --story-id <id> [--story-branch <name>]`
-- `RESUME`: `python .claude/scripts/story_sessions.py resume --story-id <id> [--story-branch <name>] --application-root <root>`
-- `STATUS`: `python .claude/scripts/story_sessions.py status --application-root <root>`
-- `LIST`: `python .claude/scripts/story_sessions.py list --application-root <root>`
+- `START`: `node .claude/scripts/story_sessions.mjs start --application-root <root> --story-id <id> [--story-branch <name>]`
+- `RESUME`: `node .claude/scripts/story_sessions.mjs resume --story-id <id> [--story-branch <name>] --application-root <root>`
+- `STATUS`: `node .claude/scripts/story_sessions.mjs status --application-root <root>`
+- `LIST`: `node .claude/scripts/story_sessions.mjs list --application-root <root>`
 
 If the helper returns `"ok": false`, report its error and stop. Do not retry with other flags, stash, or commit. After `START` or `RESUME`, continue with the `Run Mode`. After `STATUS` or `LIST`, stop.
 

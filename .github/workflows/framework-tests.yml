@@ -7,6 +7,8 @@ on:
       - ".claude/**"
       - "mcp/**"
       - "tests/**"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/framework-tests.yml"
   pull_request:
     branches: [main, master]
@@ -14,6 +16,8 @@ on:
       - ".claude/**"
       - "mcp/**"
       - "tests/**"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/framework-tests.yml"
 
 permissions:
@@ -29,13 +33,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.13"
+          node-version: "22"
+          cache: npm
 
-      - name: Install MCP server dependencies
-        run: pip install -r mcp/requirements.txt
+      - name: Install framework dependencies
+        run: npm ci
 
       - name: Run framework tests
-        run: python -m unittest discover -s tests -t . -v
+        run: npm test

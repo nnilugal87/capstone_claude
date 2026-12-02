@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "sdlc-integrations": {
-      "command": "py",
-      "args": ["-3", "mcp/sdlc_integrations/server.py"],
+      "command": "node",
+      "args": ["mcp/sdlc_integrations/server.mjs"],
       "env": {
         "JIRA_BASE_URL": "${JIRA_BASE_URL}",
         "JIRA_EMAIL": "${JIRA_EMAIL}",

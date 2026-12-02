@@ -87,7 +87,7 @@ A skill explains HOW to perform a class of task. Keep skills free of
 application-specific detail. Put that in the application's artifacts.
 
 Skill-specific helpers live beside the skill, for example
-`.claude/skills/requirements-analysis/scripts/extract-docx.py`.
+`.claude/skills/requirements-analysis/scripts/extract_docx.mjs`.
 
 ## 4. Slash Commands (`.claude/commands/`)
 
@@ -112,7 +112,7 @@ role stays in the subagent.
 ## 5. Hooks (`.claude/settings.json` + `.claude/hooks/`)
 
 Hook events and their matchers are configured in `.claude/settings.json`. Each
-hook runs a Python script from `.claude/hooks/`.
+hook runs a JavaScript script from `.claude/hooks/` with Node.js.
 
 Framework hooks:
 
@@ -168,8 +168,8 @@ Place each rule once:
 - Subagents: `<role>.md` in `.claude/agents/` (for example `solution-architect.md`)
 - Skills: `lowercase-hyphenated/SKILL.md` in `.claude/skills/`
 - Commands: `workflow-name.md` in `.claude/commands/` (for example `sdlc-architecture.md`)
-- Hooks and scripts: lowercase, underscore-separated Python files (for example
-  `pre_tool_policy.py`)
+- Hooks and scripts: lowercase, underscore-separated JavaScript modules (for example
+  `pre_tool_policy.mjs`)
 
 ## Verification
 

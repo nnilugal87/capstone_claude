@@ -1,10 +1,7 @@
-"""SessionStart hook: inject Agentic SDLC repository guardrails as session context."""
+#!/usr/bin/env node
+import { stdin, stdout } from 'node:process';
 
-import json
-import sys
-
-ADDITIONAL_CONTEXT = """
-Agentic SDLC repository guardrails are active.
+export const ADDITIONAL_CONTEXT = `Agentic SDLC repository guardrails are active.
 
 Before performing lifecycle work:
 
@@ -34,35 +31,27 @@ Before performing lifecycle work:
 7. Preserve human approval and acceptance gates.
 
 8. If environment capability is unavailable, record the limitation instead of
-   fabricating completion.
-""".strip()
+   fabricating completion.`;
 
+export function readPayload(raw) {
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
 
-def read_input() -> dict:
-    """Read stdin JSON; tolerate empty or invalid input."""
-    try:
-        raw = sys.stdin.read()
-    except (OSError, ValueError):
-        return {}
-    if not raw.strip():
-        return {}
-    try:
-        parsed = json.loads(raw)
-    except ValueError:
-        return {}
-    return parsed if isinstance(parsed, dict) else {}
+export function createOutput() {
+  return {
+    hookSpecificOutput: {
+      hookEventName: 'SessionStart',
+      additionalContext: ADDITIONAL_CONTEXT,
+    },
+  };
+}
 
-
-def main() -> None:
-    read_input()
-    output = {
-        "hookSpecificOutput": {
-            "hookEventName": "SessionStart",
-            "additionalContext": ADDITIONAL_CONTEXT,
-        }
-    }
-    sys.stdout.write(json.dumps(output))
-
-
-if __name__ == "__main__":
-    main()
+stdin.setEncoding('utf8');
+let input = '';
+stdin.on('data', (chunk) => { input += chunk; });
+stdin.on('end', () => stdout.write(JSON.stringify(createOutput(readPayload(input)))));
