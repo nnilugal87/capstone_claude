@@ -42,6 +42,35 @@
     errorElement.hidden = false;
   }
 
+  function renderLocation(view) {
+    var locationSection = document.querySelector('#tracking-location');
+    var locationText = document.querySelector('#tracking-location-text');
+    var mapContainer = document.querySelector('#tracking-map');
+
+    locationSection.hidden = true;
+    mapContainer.hidden = true;
+
+    if (!view.location || !Number.isFinite(view.location.lat) || !Number.isFinite(view.location.lon)) return;
+
+    locationText.textContent = 'Latest coordinates: ' + view.location.lat.toFixed(4) + ', ' + view.location.lon.toFixed(4);
+    locationSection.hidden = false;
+    mapContainer.hidden = false;
+
+    if (typeof globalThis.L !== 'undefined') {
+      try {
+        var map = globalThis.L.map(mapContainer).setView([view.location.lat, view.location.lon], 13);
+        globalThis.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        globalThis.L.marker([view.location.lat, view.location.lon]).addTo(map);
+      } catch (_error) {
+        mapContainer.hidden = true;
+      }
+    } else {
+      mapContainer.hidden = true;
+    }
+  }
+
   function renderResult(view) {
     var result = document.querySelector('#tracking-result');
     var error = document.querySelector('#form-error');
@@ -54,6 +83,7 @@
     status.textContent = 'Current status: ' + (STATUS_LABELS[view.currentStatus] || view.currentStatus);
     eta.textContent = view.estimatedDelivery ? formatEta(view.estimatedDelivery) : 'Estimated Delivery Date: Not available yet';
     buildTimeline(timeline, view.steps);
+    renderLocation(view);
     result.hidden = false;
     heading.focus();
 
@@ -100,6 +130,7 @@
           return;
         }
         renderResult(view);
+        renderLocation(view);
       }).catch(function () {
         showError(error, result);
       });
@@ -110,7 +141,8 @@
     genericError: GENERIC_ERROR,
     formatEta: formatEta,
     formatTimestamp: formatTimestamp,
-    buildTimeline: buildTimeline
+    buildTimeline: buildTimeline,
+    renderLocation: renderLocation
   };
 
   globalThis.TrackPageApi = api;

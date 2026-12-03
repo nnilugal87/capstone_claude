@@ -6,6 +6,8 @@
     <meta name="theme-color" content="#172554" />
     <title>Track your order</title>
     <link rel="stylesheet" href="/track/assets/track.css" />
+    <link rel="stylesheet" href="/vendor/leaflet.css" />
+    <script src="/vendor/leaflet.js" defer></script>
     <script src="/track/assets/track.js" defer></script>
   </head>
   <body>
@@ -55,7 +57,13 @@
           <p id="tracking-status"></p>
           <p id="tracking-eta"></p>
           <ol id="tracking-timeline" aria-label="Delivery progress"></ol>
-          <div id="tracking-map" aria-label="Latest package location" hidden></div>
+          <div id="tracking-location" hidden>
+            <h3>Latest package location</h3>
+            <p id="tracking-location-text"></p>
+            <a href="#tracking-map" class="map-link">Skip to map</a>
+            <div id="tracking-map" role="img" aria-label="Latest package location map" hidden></div>
+            <p class="privacy-note">Map tiles are provided by OpenStreetMap. Loading the map may share the requested map area with the tile provider.</p>
+          </div>
         </section>
       </section>
     </main>
