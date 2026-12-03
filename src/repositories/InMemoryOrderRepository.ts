@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { Order } from '../domain/types';
 import { isForward, isOrderId, isOrderStatus, type OrderStatus } from '../domain/status';
 import { normaliseEmail, normalisePhone } from '../services/contact';
-import type { OrderRepository } from './OrderRepository';
+import type { OrderRepository, TrackingUpdate } from './OrderRepository';
 
 /**
  * In-memory order store backed by seed data (architecture s3, DR-07).
@@ -40,17 +40,40 @@ export class InMemoryOrderRepository implements OrderRepository {
       : { ...found, statusTimestamps: { ...found.statusTimestamps } };
   }
 
-  async updateStatus(id: string, from: OrderStatus, to: OrderStatus): Promise<boolean> {
+  async updateStatus(
+    id: string,
+    from: OrderStatus,
+    to: OrderStatus,
+    tracking?: TrackingUpdate,
+  ): Promise<boolean> {
+    // Validate before touching state so a malformed update changes nothing.
+    const trackingFields = tracking === undefined ? {} : toTrackingFields(tracking);
     const current = this.orders.get(id);
     if (current === undefined || current.status !== from || !isForward(from, to)) return false;
     // Replace rather than mutate so copies handed out earlier are never affected.
     this.orders.set(id, {
       ...current,
+      ...trackingFields,
       status: to,
       statusTimestamps: { ...current.statusTimestamps, [to]: new Date().toISOString() },
     });
     return true;
   }
+}
+
+/** Validates a tracking update and returns a fresh object holding only the provided fields. */
+function toTrackingFields(tracking: TrackingUpdate): Partial<Pick<Order, 'eta' | 'lat' | 'lon'>> {
+  const { eta, lat, lon } = tracking;
+  const invalid = (): never => {
+    throw new Error('Invalid tracking update');
+  };
+  if (eta !== undefined && eta !== null && !isIsoParseable(eta)) invalid();
+  if ((lat === undefined) !== (lon === undefined)) invalid();
+  if (lat !== undefined && lon !== undefined && !areValidCoordinates(lat, lon)) invalid();
+  return {
+    ...(eta !== undefined && { eta }),
+    ...(lat !== undefined && lon !== undefined && { lat, lon }),
+  };
 }
 
 export function createInMemoryOrderRepository(orders: readonly unknown[]): InMemoryOrderRepository {
@@ -83,15 +106,18 @@ function isIsoParseable(value: unknown): value is string {
   return typeof value === 'string' && value !== '' && !Number.isNaN(Date.parse(value));
 }
 
-function validateCoordinates(lat: unknown, lon: unknown, index: number): void {
-  if (lat === null && lon === null) return;
-  const valid =
-    typeof lat === 'number' &&
-    typeof lon === 'number' &&
+function areValidCoordinates(lat: number, lon: number): boolean {
+  return (
     Number.isFinite(lat) &&
     Number.isFinite(lon) &&
     Math.abs(lat) <= MAX_ABS_LAT &&
-    Math.abs(lon) <= MAX_ABS_LON;
+    Math.abs(lon) <= MAX_ABS_LON
+  );
+}
+
+function validateCoordinates(lat: unknown, lon: unknown, index: number): void {
+  if (lat === null && lon === null) return;
+  const valid = typeof lat === 'number' && typeof lon === 'number' && areValidCoordinates(lat, lon);
   if (!valid) fail(index, 'coordinates (lat and lon must both be set and in range, or both null)');
 }
 
@@ -141,7 +167,8 @@ function validateTimestamps(
   index: number,
 ): Partial<Record<OrderStatus, string>> | undefined {
   if (raw === undefined) return undefined;
-  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) fail(index, 'statusTimestamps');
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw))
+    fail(index, 'statusTimestamps');
   const out: Partial<Record<OrderStatus, string>> = {};
   for (const [key, value] of Object.entries(raw)) {
     if (!isOrderStatus(key) || !isIsoParseable(value)) fail(index, 'statusTimestamps');

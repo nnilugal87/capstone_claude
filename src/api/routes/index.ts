@@ -2,12 +2,15 @@ import type express from 'express';
 import type { Logger } from 'pino';
 import type { TrackingService } from '../../services/TrackingService';
 import type { TrackRateLimit } from '../middleware/trackRateLimit';
+import { createCarrierRouter, type CarrierRouterDeps } from './carrierRoute';
 import { createTrackRouter } from './trackRoute';
 
 export interface RouteDependencies {
   trackingService: TrackingService;
   trackRateLimit: TrackRateLimit;
   logger: Logger;
+  /** Carrier webhook deps; the route is mounted only when provided. */
+  carrier?: CarrierRouterDeps;
 }
 
 /** Mounts every API router. Later tasks (carrier, inbound SMS, static) add theirs here. */
@@ -20,4 +23,5 @@ export function registerRoutes(app: express.Express, deps: RouteDependencies): v
       logger: deps.logger,
     }),
   );
+  if (deps.carrier) app.use('/api', createCarrierRouter(deps.carrier));
 }
