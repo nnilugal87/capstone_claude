@@ -42,6 +42,28 @@ describe('static hosting', () => {
     expect(res.text).toContain('<main');
   });
 
+  it('serves accessible T-32 tracking markup with external assets only', async () => {
+    const res = await request(await makeApp()).get('/track');
+    expect(res.text).toContain('name="orderId"');
+    expect(res.text).toContain('name="contact"');
+    expect(res.text).toContain('autocomplete="off"');
+    expect(res.text).toContain('inputmode="text"');
+    expect(res.text).toContain('role="alert"');
+    expect(res.text).toContain('aria-live="polite"');
+    expect(res.text).toContain('/track/assets/track.css');
+    expect(res.text).not.toMatch(/<style\b/i);
+    expect(res.text).not.toMatch(/<script\b[^>]*>/i);
+  });
+
+  it('serves responsive tracking styles', async () => {
+    const res = await request(await makeApp()).get('/track/assets/track.css');
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toMatch(/text\/css/);
+    expect(res.text).toContain('@media');
+    expect(res.text).toContain(':focus-visible');
+    expect(res.text).toMatch(/#(?:1f2937|111827|172554)/i);
+  });
+
   it('GET /track?order=... serves the same HTML and never echoes the query', async () => {
     const app = await makeApp();
     const plain = await request(app).get('/track');

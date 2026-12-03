@@ -3,12 +3,60 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172554" />
     <title>Track your order</title>
+    <link rel="stylesheet" href="/track/assets/track.css" />
   </head>
   <body>
-    <main>
-      <h1>Track your order</h1>
-      <p>Tracking page coming soon.</p>
+    <main class="tracking-shell">
+      <section class="tracking-card" aria-labelledby="tracking-heading">
+        <header class="tracking-header">
+          <p class="eyebrow">Guest order tracking</p>
+          <h1 id="tracking-heading">Track your order</h1>
+          <p>Enter the order details supplied during checkout.</p>
+        </header>
+
+        <form id="track-form" novalidate>
+          <div class="field">
+            <label for="orderId">Order ID</label>
+            <input
+              id="orderId"
+              name="orderId"
+              type="text"
+              autocomplete="off"
+              inputmode="text"
+              maxlength="16"
+              placeholder="Enter your Order ID"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="contact">Phone or email</label>
+            <input
+              id="contact"
+              name="contact"
+              type="text"
+              autocomplete="off"
+              inputmode="text"
+              maxlength="254"
+              placeholder="Phone or email used at checkout"
+              required
+            />
+          </div>
+
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button type="submit">Track order</button>
+        </form>
+
+        <section id="tracking-result" class="result" aria-live="polite" aria-label="Tracking result" hidden>
+          <h2 id="tracking-result-heading" tabindex="-1">Order status</h2>
+          <p id="tracking-status"></p>
+          <p id="tracking-eta"></p>
+          <ol id="tracking-timeline" aria-label="Delivery progress"></ol>
+          <div id="tracking-map" aria-label="Latest package location" hidden></div>
+        </section>
+      </section>
     </main>
   </body>
 </html>
