@@ -4,6 +4,7 @@ import '../types';
 /** Generic, PII-free error bodies; never include messages, paths, stacks or request data. */
 const ERRORS = {
   invalid_request: 400,
+  unauthorized: 401,
   not_found: 404,
   payload_too_large: 413,
   too_many_requests: 429,

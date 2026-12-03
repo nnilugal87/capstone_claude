@@ -1,4 +1,6 @@
 import type { Logger } from 'pino';
+import type { CarrierStatusEvent } from '../providers/carrier/CarrierFeed';
+import type { InboundSms } from '../providers/sms/SmsProvider';
 
 declare global {
   // Express augmentation is only possible through its global namespace.
@@ -11,6 +13,10 @@ declare global {
       log: Logger;
       /** Exact bytes received; set only by `rawBodyJson` (webhook HMAC input). */
       rawBody?: Buffer;
+      /** Authenticated, validated carrier event; set only by `carrierWebhookAuth`. */
+      carrierEvent?: CarrierStatusEvent;
+      /** Authenticated, validated inbound SMS; set only by `smsWebhookAuth`. */
+      inboundSms?: InboundSms;
     }
   }
 }
