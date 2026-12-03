@@ -15,6 +15,8 @@ export interface Order {
   readonly smsOptIn: boolean;
   /** ISO datetime of opt-in, or null if never opted in. */
   readonly optInAt: string | null;
+  /** Optional ISO datetime at which each status was reached. Absent entries render as null (T-19). */
+  readonly statusTimestamps?: Readonly<Partial<Record<OrderStatus, string>>>;
 }
 
 export interface StatusEvent {

@@ -282,3 +282,40 @@ describe('loadSeedOrders', () => {
     expect(message).not.toContain(SECRET_EMAIL);
   });
 });
+
+describe('statusTimestamps (T-19)', () => {
+  const base = {
+    id: 'ORD-TS0001',
+    phoneE164: '+14155552671',
+    emailLower: 'a@example.com',
+    status: 'CONFIRMED',
+    eta: null,
+    lat: null,
+    lon: null,
+    smsOptIn: false,
+    optInAt: null,
+  };
+
+  it('accepts a valid optional map and rejects invalid ones', () => {
+    const ok = new InMemoryOrderRepository([
+      { ...base, statusTimestamps: { CONFIRMED: '2026-12-01T09:00:00.000Z' } },
+    ]);
+    expect(ok).toBeDefined();
+    for (const bad of [[], 'x', { BOGUS: '2026-12-01T09:00:00.000Z' }, { SHIPPED: 'nope' }]) {
+      expect(() => new InMemoryOrderRepository([{ ...base, statusTimestamps: bad }])).toThrow(
+        /statusTimestamps/,
+      );
+    }
+  });
+
+  it('records a timestamp on a forward update without touching earlier copies', async () => {
+    const repo = new InMemoryOrderRepository([
+      { ...base, statusTimestamps: { CONFIRMED: '2026-12-01T09:00:00.000Z' } },
+    ]);
+    const before = await repo.findById('ORD-TS0001');
+    expect(await repo.updateStatus('ORD-TS0001', 'CONFIRMED', 'SHIPPED')).toBe(true);
+    const after = await repo.findById('ORD-TS0001');
+    expect(Object.keys(after?.statusTimestamps ?? {})).toEqual(['CONFIRMED', 'SHIPPED']);
+    expect(Object.keys(before?.statusTimestamps ?? {})).toEqual(['CONFIRMED']);
+  });
+});

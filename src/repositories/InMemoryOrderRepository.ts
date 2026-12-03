@@ -34,14 +34,21 @@ export class InMemoryOrderRepository implements OrderRepository {
 
   async findById(id: string): Promise<Order | undefined> {
     const found = this.orders.get(id);
-    return found === undefined ? undefined : { ...found };
+    if (found === undefined) return undefined;
+    return found.statusTimestamps === undefined
+      ? { ...found }
+      : { ...found, statusTimestamps: { ...found.statusTimestamps } };
   }
 
   async updateStatus(id: string, from: OrderStatus, to: OrderStatus): Promise<boolean> {
     const current = this.orders.get(id);
     if (current === undefined || current.status !== from || !isForward(from, to)) return false;
     // Replace rather than mutate so copies handed out earlier are never affected.
-    this.orders.set(id, { ...current, status: to });
+    this.orders.set(id, {
+      ...current,
+      status: to,
+      statusTimestamps: { ...current.statusTimestamps, [to]: new Date().toISOString() },
+    });
     return true;
   }
 }
@@ -112,6 +119,8 @@ function validateSeedOrder(raw: unknown, index: number): Order {
     fail(index, 'optInAt (required when smsOptIn is true)');
   }
 
+  const statusTimestamps = validateTimestamps(o.statusTimestamps, index);
+
   return {
     id: o.id,
     phoneE164: o.phoneE164,
@@ -122,5 +131,21 @@ function validateSeedOrder(raw: unknown, index: number): Order {
     lon: o.lon as number | null,
     smsOptIn: o.smsOptIn,
     optInAt: o.optInAt as string | null,
+    ...(statusTimestamps === undefined ? {} : { statusTimestamps }),
   };
+}
+
+/** Optional map of known status -> parseable ISO datetime. Absent is allowed. */
+function validateTimestamps(
+  raw: unknown,
+  index: number,
+): Partial<Record<OrderStatus, string>> | undefined {
+  if (raw === undefined) return undefined;
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) fail(index, 'statusTimestamps');
+  const out: Partial<Record<OrderStatus, string>> = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (!isOrderStatus(key) || !isIsoParseable(value)) fail(index, 'statusTimestamps');
+    out[key] = value;
+  }
+  return out;
 }

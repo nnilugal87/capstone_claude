@@ -8,7 +8,10 @@
     "lat": null,
     "lon": null,
     "smsOptIn": false,
-    "optInAt": null
+    "optInAt": null,
+    "statusTimestamps": {
+      "CONFIRMED": "2026-12-01T09:00:00.000Z"
+    }
   },
   {
     "id": "ORD-DEMO0002",
@@ -19,7 +22,10 @@
     "lat": null,
     "lon": null,
     "smsOptIn": true,
-    "optInAt": "2026-12-01T09:30:00.000Z"
+    "optInAt": "2026-12-01T09:30:00.000Z",
+    "statusTimestamps": {
+      "CONFIRMED": "2026-12-01T09:00:00.000Z"
+    }
   },
   {
     "id": "ORD-DEMO0003",
@@ -30,7 +36,11 @@
     "lat": 41.8781,
     "lon": -87.6298,
     "smsOptIn": true,
-    "optInAt": "2026-11-28T14:05:00.000Z"
+    "optInAt": "2026-11-28T14:05:00.000Z",
+    "statusTimestamps": {
+      "CONFIRMED": "2026-12-01T09:00:00.000Z",
+      "SHIPPED": "2026-12-02T10:00:00.000Z"
+    }
   },
   {
     "id": "ORD-DEMO0004",
@@ -41,7 +51,11 @@
     "lat": 40.7128,
     "lon": -74.006,
     "smsOptIn": true,
-    "optInAt": "2026-11-29T10:00:00.000Z"
+    "optInAt": "2026-11-29T10:00:00.000Z",
+    "statusTimestamps": {
+      "CONFIRMED": "2026-12-01T09:00:00.000Z",
+      "SHIPPED": "2026-12-02T10:00:00.000Z"
+    }
   },
   {
     "id": "ORD-DEMO0005",
@@ -52,7 +66,12 @@
     "lat": 37.7749,
     "lon": -122.4194,
     "smsOptIn": true,
-    "optInAt": "2026-11-25T18:45:00.000Z"
+    "optInAt": "2026-11-25T18:45:00.000Z",
+    "statusTimestamps": {
+      "CONFIRMED": "2026-12-01T09:00:00.000Z",
+      "SHIPPED": "2026-12-02T10:00:00.000Z",
+      "OUT_FOR_DELIVERY": "2026-12-03T07:30:00.000Z"
+    }
   },
   {
     "id": "ORD-DEMO0006",
@@ -63,7 +82,12 @@
     "lat": null,
     "lon": null,
     "smsOptIn": false,
-    "optInAt": null
+    "optInAt": null,
+    "statusTimestamps": {
+      "CONFIRMED": "2026-12-01T09:00:00.000Z",
+      "SHIPPED": "2026-12-02T10:00:00.000Z",
+      "OUT_FOR_DELIVERY": "2026-12-03T07:30:00.000Z"
+    }
   },
   {
     "id": "ORD-DEMO0007",
@@ -74,7 +98,13 @@
     "lat": 34.0522,
     "lon": -118.2437,
     "smsOptIn": true,
-    "optInAt": "2026-11-20T08:15:00.000Z"
+    "optInAt": "2026-11-20T08:15:00.000Z",
+    "statusTimestamps": {
+      "CONFIRMED": "2026-12-01T09:00:00.000Z",
+      "SHIPPED": "2026-12-02T10:00:00.000Z",
+      "OUT_FOR_DELIVERY": "2026-12-03T07:30:00.000Z",
+      "DELIVERED": "2026-12-03T15:00:00.000Z"
+    }
   },
   {
     "id": "ORD-DEMO0008",
@@ -85,7 +115,11 @@
     "lat": null,
     "lon": null,
     "smsOptIn": false,
-    "optInAt": null
+    "optInAt": null,
+    "statusTimestamps": {
+      "CONFIRMED": "2026-12-01T09:00:00.000Z",
+      "SHIPPED": "2026-12-02T10:00:00.000Z"
+    }
   },
   {
     "id": "ORD-ABC123",
@@ -96,6 +130,9 @@
     "lat": null,
     "lon": null,
     "smsOptIn": true,
-    "optInAt": "2026-12-02T12:00:00.000Z"
+    "optInAt": "2026-12-02T12:00:00.000Z",
+    "statusTimestamps": {
+      "CONFIRMED": "2026-12-01T09:00:00.000Z"
+    }
   }
 ]
