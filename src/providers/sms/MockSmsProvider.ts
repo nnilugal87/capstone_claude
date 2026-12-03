@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { maskPhone, normalisePhone } from '../../services/contact';
+import { parseInboundSms } from '../../api/schemas/inboundSms.schema';
+import { maskPhone } from '../../services/contact';
 import { parseJsonBody, verifyWebhook } from '../webhookSignature';
 import {
   PermanentSmsError,
@@ -9,14 +9,6 @@ import {
   type SendResult,
   type SmsProvider,
 } from './SmsProvider';
-
-/** Longest inbound SMS body accepted (a few concatenated segments). */
-export const MAX_INBOUND_BODY_LENGTH = 1600;
-
-const inboundSchema = z.strictObject({
-  from: z.string().min(1).max(32),
-  body: z.string().max(MAX_INBOUND_BODY_LENGTH),
-});
 
 export type FailureKind = 'retryable' | 'permanent';
 
@@ -99,10 +91,7 @@ export class MockSmsProvider implements SmsProvider {
     try {
       const { webhookSecret, maxSkewSeconds, defaultRegion, nowMs } = this.options;
       if (!verifyWebhook(request, { secret: webhookSecret, maxSkewSeconds, nowMs })) return null;
-      const parsed = inboundSchema.safeParse(parseJsonBody(request.rawBody));
-      if (!parsed.success) return null;
-      const fromE164 = normalisePhone(parsed.data.from, defaultRegion);
-      return fromE164 === null ? null : { fromE164, body: parsed.data.body };
+      return parseInboundSms(parseJsonBody(request.rawBody), defaultRegion);
     } catch {
       return null;
     }

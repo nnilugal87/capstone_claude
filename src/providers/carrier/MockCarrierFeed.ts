@@ -1,23 +1,8 @@
-import { z } from 'zod';
-import { isOrderId, mapCarrierState } from '../../domain/status';
+import { carrierEventSchema } from '../../api/schemas/carrierEvent.schema';
+import { mapCarrierState } from '../../domain/status';
 import { parseJsonBody, verifyWebhook } from '../webhookSignature';
 import type { RawInboundRequest } from '../sms/SmsProvider';
 import type { CarrierFeed, CarrierStatusEvent } from './CarrierFeed';
-
-/** Same charset and length as FileProcessedEventStore accepts. */
-const EVENT_ID = /^[A-Za-z0-9._:-]{1,128}$/;
-const MAX_STATE_LENGTH = 64;
-
-const payloadSchema = z
-  .strictObject({
-    eventId: z.string().regex(EVENT_ID),
-    orderId: z.string().refine(isOrderId),
-    status: z.string().min(1).max(MAX_STATE_LENGTH),
-    eta: z.string().datetime({ offset: true }).optional(),
-    lat: z.number().min(-90).max(90).optional(),
-    lon: z.number().min(-180).max(180).optional(),
-  })
-  .refine((p) => (p.lat === undefined) === (p.lon === undefined));
 
 export interface MockCarrierFeedOptions {
   readonly webhookSecret: string;
@@ -37,7 +22,7 @@ export class MockCarrierFeed implements CarrierFeed {
     try {
       const { webhookSecret, maxSkewSeconds, nowMs } = this.options;
       if (!verifyWebhook(request, { secret: webhookSecret, maxSkewSeconds, nowMs })) return null;
-      const parsed = payloadSchema.safeParse(parseJsonBody(request.rawBody));
+      const parsed = carrierEventSchema.safeParse(parseJsonBody(request.rawBody));
       if (!parsed.success) return null;
       const { eventId, orderId, status: rawState, eta, lat, lon } = parsed.data;
       const status = mapCarrierState(rawState);
