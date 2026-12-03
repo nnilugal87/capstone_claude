@@ -52,7 +52,8 @@ describe('static hosting', () => {
     expect(res.text).toContain('aria-live="polite"');
     expect(res.text).toContain('/track/assets/track.css');
     expect(res.text).not.toMatch(/<style\b/i);
-    expect(res.text).not.toMatch(/<script\b[^>]*>/i);
+    expect(res.text).toContain('src="/track/assets/track.js" defer');
+    expect(res.text).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/i);
   });
 
   it('serves responsive tracking styles', async () => {
