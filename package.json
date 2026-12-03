@@ -1,0 +1,36 @@
+{
+  "name": "guest-order-tracking",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Guest order tracking portal and SMS updates (ORD-3)",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "test": "jest --passWithNoTests"
+  },
+  "dependencies": {
+    "express": "4.22.3",
+    "helmet": "8.3.0",
+    "leaflet": "1.9.4",
+    "libphonenumber-js": "1.13.17",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.25",
+    "@types/jest": "30.0.0",
+    "@types/leaflet": "1.9.23",
+    "@types/node": "20.19.43",
+    "@types/supertest": "7.2.1",
+    "jest": "30.4.2",
+    "supertest": "7.3.2",
+    "ts-jest": "29.4.15",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
