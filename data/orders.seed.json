@@ -1,0 +1,101 @@
+[
+  {
+    "id": "ORD-DEMO0001",
+    "phoneE164": "+14155550100",
+    "emailLower": "buyer.one@example.com",
+    "status": "CONFIRMED",
+    "eta": null,
+    "lat": null,
+    "lon": null,
+    "smsOptIn": false,
+    "optInAt": null
+  },
+  {
+    "id": "ORD-DEMO0002",
+    "phoneE164": "+14155550101",
+    "emailLower": "buyer.two@example.com",
+    "status": "CONFIRMED",
+    "eta": "2026-12-10",
+    "lat": null,
+    "lon": null,
+    "smsOptIn": true,
+    "optInAt": "2026-12-01T09:30:00.000Z"
+  },
+  {
+    "id": "ORD-DEMO0003",
+    "phoneE164": "+12125550102",
+    "emailLower": "buyer.three@example.com",
+    "status": "SHIPPED",
+    "eta": "2026-12-08",
+    "lat": 41.8781,
+    "lon": -87.6298,
+    "smsOptIn": true,
+    "optInAt": "2026-11-28T14:05:00.000Z"
+  },
+  {
+    "id": "ORD-DEMO0004",
+    "phoneE164": "+12125550102",
+    "emailLower": "buyer.three.second@example.com",
+    "status": "SHIPPED",
+    "eta": null,
+    "lat": 40.7128,
+    "lon": -74.006,
+    "smsOptIn": true,
+    "optInAt": "2026-11-29T10:00:00.000Z"
+  },
+  {
+    "id": "ORD-DEMO0005",
+    "phoneE164": "+16505550103",
+    "emailLower": "buyer.five@example.com",
+    "status": "OUT_FOR_DELIVERY",
+    "eta": "2026-12-03",
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "smsOptIn": true,
+    "optInAt": "2026-11-25T18:45:00.000Z"
+  },
+  {
+    "id": "ORD-DEMO0006",
+    "phoneE164": "+12025550104",
+    "emailLower": "buyer.six@example.com",
+    "status": "OUT_FOR_DELIVERY",
+    "eta": null,
+    "lat": null,
+    "lon": null,
+    "smsOptIn": false,
+    "optInAt": null
+  },
+  {
+    "id": "ORD-DEMO0007",
+    "phoneE164": "+13105550105",
+    "emailLower": "buyer.seven@example.com",
+    "status": "DELIVERED",
+    "eta": "2026-11-30",
+    "lat": 34.0522,
+    "lon": -118.2437,
+    "smsOptIn": true,
+    "optInAt": "2026-11-20T08:15:00.000Z"
+  },
+  {
+    "id": "ORD-DEMO0008",
+    "phoneE164": "+442079460018",
+    "emailLower": "uk.buyer@example.com",
+    "status": "SHIPPED",
+    "eta": "2026-12-12",
+    "lat": null,
+    "lon": null,
+    "smsOptIn": false,
+    "optInAt": null
+  },
+  {
+    "id": "ORD-ABC123",
+    "phoneE164": "+14155550100",
+    "emailLower": "buyer.one.again@example.com",
+    "status": "CONFIRMED",
+    "eta": "2026-12-15",
+    "lat": null,
+    "lon": null,
+    "smsOptIn": true,
+    "optInAt": "2026-12-02T12:00:00.000Z"
+  }
+]
