@@ -6,6 +6,8 @@ const ERRORS = {
   invalid_request: 400,
   unauthorized: 401,
   not_found: 404,
+  /** Uniform POST /api/track failure (invalid format, unknown order, wrong contact). */
+  order_not_found: 404,
   payload_too_large: 413,
   too_many_requests: 429,
   unsupported_media_type: 415,
@@ -14,8 +16,14 @@ const ERRORS = {
 
 export type ErrorCode = keyof typeof ERRORS;
 
+/** User-facing text, only for codes the page displays (architecture s6.1). Fixed, never request data. */
+const MESSAGES: Partial<Record<ErrorCode, string>> = {
+  order_not_found: "We couldn't find an order matching those details",
+};
+
 export function sendError(res: Response, code: ErrorCode, requestId: string): void {
-  res.status(ERRORS[code]).json({ error: code, requestId });
+  const message = MESSAGES[code];
+  res.status(ERRORS[code]).json({ error: code, ...(message ? { message } : {}), requestId });
 }
 
 export const notFoundHandler: RequestHandler = (req, res) => {
