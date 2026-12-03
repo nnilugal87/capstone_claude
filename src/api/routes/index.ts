@@ -4,6 +4,7 @@ import type { TrackingService } from '../../services/TrackingService';
 import type { TrackRateLimit } from '../middleware/trackRateLimit';
 import { createCarrierRouter, type CarrierRouterDeps } from './carrierRoute';
 import { createSmsInboundRouter, type SmsInboundRouterDeps } from './smsInboundRoute';
+import { createStaticRouter } from './staticRoute';
 import { createTrackRouter } from './trackRoute';
 
 export interface RouteDependencies {
@@ -16,7 +17,7 @@ export interface RouteDependencies {
   smsInbound?: SmsInboundRouterDeps;
 }
 
-/** Mounts every API router. Later tasks (carrier, inbound SMS, static) add theirs here. */
+/** Mounts every API router. Static hosting is mounted last so it can never shadow /api. */
 export function registerRoutes(app: express.Express, deps: RouteDependencies): void {
   app.use(
     '/api',
@@ -28,4 +29,5 @@ export function registerRoutes(app: express.Express, deps: RouteDependencies): v
   );
   if (deps.carrier) app.use('/api', createCarrierRouter(deps.carrier));
   if (deps.smsInbound) app.use('/api', createSmsInboundRouter(deps.smsInbound));
+  app.use(createStaticRouter());
 }
