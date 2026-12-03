@@ -1,27 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { ENV_KEYS, SECRET_ENV_KEYS } from '../../src/config';
 
-/** Architecture s9 configuration keys (T-04, NFR-4). Keep in sync with config.ts (T-05). */
-const REQUIRED_KEYS = [
-  'PORT',
-  'DEFAULT_REGION',
-  'TRUST_PROXY',
-  'SMS_PROVIDER',
-  'SMS_API_KEY',
-  'SMS_FROM_NUMBER',
-  'SMS_WEBHOOK_SECRET',
-  'CARRIER_WEBHOOK_SECRET',
-  'WEBHOOK_MAX_SKEW_SECONDS',
-  'TRACKING_BASE_URL',
-  'MAP_TILE_URL',
-  'DATA_DIR',
-  'RATE_LIMIT_MAX',
-  'RATE_LIMIT_ORDER_GLOBAL_MAX',
-  'RATE_LIMIT_WINDOW_MINUTES',
-  'NOTIFY_ON_DELIVERED',
-];
-
-const SECRET_KEYS = ['SMS_API_KEY', 'SMS_WEBHOOK_SECRET', 'CARRIER_WEBHOOK_SECRET'];
+/** Architecture s9 configuration keys come from config.ts so the two cannot drift (T-04, T-05). */
+const REQUIRED_KEYS: readonly string[] = ENV_KEYS;
+const SECRET_KEYS: readonly string[] = SECRET_ENV_KEYS;
 
 function parseEnvExample(): { values: Map<string, string>; lines: string[] } {
   const lines = readFileSync(join(__dirname, '..', '..', '.env.example'), 'utf8').split(/\r?\n/);
