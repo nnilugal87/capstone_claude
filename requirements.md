@@ -40,7 +40,7 @@ As a Guest Shopper, I want to track my order in real time via a secure tracking 
 | ID | Category | Requirement |
 |----|----------|-------------|
 | NFR-1 | Security | Server-side input validation (Order ID format, phone/email format, length limits); reject unexpected fields. |
-| NFR-2 | Security | Rate-limit verification attempts (e.g. 5 per 15 min per IP and per Order ID) → HTTP 429 with generic message. |
+| NFR-2 | Security | Rate-limit **failed** verification attempts: 5 per 15 min per IP, 5 per 15 min per (Order ID, IP), and a global cap of 20 per 15 min per Order ID → HTTP 429 with generic message and `Retry-After`. (Amended after design review DR-02 to prevent lockout abuse.) |
 | NFR-3 | Security | Constant-time comparison and uniform response timing/shape for found vs. not-found. |
 | NFR-4 | Security | Secrets (SMS provider keys) only via environment variables; `.env.example` provided, `.env` git-ignored. |
 | NFR-5 | Security | Tracking response returns only status data, ETA, coordinates; masked contact (e.g. `***-***-1234`) if echoed; HTTPS-only headers (helmet), no PII in URLs. |
@@ -66,6 +66,7 @@ As a Guest Shopper, I want to track my order in real time via a secure tracking 
 ## 7. Open Assumptions (to confirm in design review)
 - A1: One phone number per order; opt-out is keyed by normalised phone.
 - A2: Timeline statuses are exactly the four listed; other carrier states (e.g. Exception) map to the nearest status or are ignored.
+- A4 (confirmed): Delivered SMS is off by default (configurable); STOP sends one confirmation SMS; re-opt-in after STOP and throttling of failed webhook auth are deferred (DR-11, DR-22).
 - A3: Region defaults to a single country for phone normalisation (configurable).
 
 ## 8. Traceability
