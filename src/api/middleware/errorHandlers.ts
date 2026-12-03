@@ -6,6 +6,7 @@ const ERRORS = {
   invalid_request: 400,
   not_found: 404,
   payload_too_large: 413,
+  too_many_requests: 429,
   unsupported_media_type: 415,
   internal_error: 500,
 } as const;
